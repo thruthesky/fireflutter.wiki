@@ -1,2 +1,4 @@
-Welcome to the fireflutter wiki!
-![admin](img/security-rules-firestore-admin.jpg)
+# FireFlutter
+
+The simplest Firebase and Flutter framework for building social apps, shopping apps, CMS(content management system) apps, and more.
+
