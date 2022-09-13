@@ -23,6 +23,7 @@ MySettingsDoc(builder: (settings) {
 ```
 
 - Updating(Creating) a user setting document and deleting it.
+  - This example code enables or disables messaging notifications with `CheckboxListTile` widget.
 
 ```dart
 @override
@@ -49,6 +50,14 @@ Widget build(BuildContext context) {
   );
 }
 ```
+
+- This is the sample screen of the code above.
+
+![Push messaging settings screen](https://github.com/thruthesky/fireflutter/wiki/img/notification-settings-screen.jpg)
+
+- This is the firestore doucment for the actions of the code above.
+
+![Firestore messaging subscriptions](https://github.com/thruthesky/fireflutter/wiki/img/firestore-messaging-subscriptions.jpg)
 
 
 
@@ -85,4 +94,8 @@ Widget build(BuildContext context) {
 
 
 
+
+
+- Push message works with `PostModel` and `CommentModel`.
+  - When a new post is created, `PostModel.create()` will be invoked and push message is sent there.
 
