@@ -2,6 +2,20 @@
 
 The simplest Firebase and Flutter framework for building social apps, shopping apps, CMS(content management system) apps, and more.
 
+- [FireFlutter](#fireflutter)
+- [Test](#test)
+- [User settings](#user-settings)
+- [Push Messaging](#push-messaging)
+- [Point and level](#point-and-level)
+  - [Common Fitfalls](#common-fitfalls)
+
+
+# Test
+
+- To run the test, `$ cd firebase/functions && npm run test <test-script-path>`.
+  - i.e) `$ npm run test tests/point/time-passed.spect.ts`
+
+- To run the test on firebase test project, use test credentials in `firebase-app-initialize.ts`.
 
 # User settings
 
@@ -92,10 +106,39 @@ Widget build(BuildContext context) {
 
 
 
-
-
-
-
 - Push message works with `PostModel` and `CommentModel`.
   - When a new post is created, `PostModel.create()` will be invoked and push message is sent there.
+
+
+
+
+# Point and level
+
+- FireFlutter supports point system. When a user creates a post or comment, the user will get point randomly. And the system give a level to the user based on the point that user earned.
+- User point will be saved under `/user/<uid>/user_meta/point {...}` and that is read only. FireFlutter will observe this doc and update the point in it.
+- User point and its history will be saved under `/user/<uid>/point_history/<pointHistoryId> {...}`.
+
+
+
+- Admin can set maximum point on each category. Admin may set the value to 0 not to give point on that category. For instance, admin may set point to 0 to a greeting category if he wouldn't want to give any point to users when they say 'hi' only. The posts on greeting category are more on meaningless and users are tempting to abuse the system to get more point.
+
+- When a user creates a post,
+  - clould function will increase point and leave history if the `within` time passed. If `within` time didn't pass, then there will be no more point increasement.
+  - the amount of the point will be randomly generaged with the maxium value of the `category.point` if the category has value.
+    - If `category.point` is 0, the user will not get any point on that category.
+  - The total point is saved(updated) in `/users/<uid>/user_meta/point`
+  - And the point history will be added under `/users/<uid>/point_history/<pointHistoryDocId>`
+  - And the point for the post creation will be updated on the post. So, it can be displayed on post view screen.
+
+
+- When a user create a comment, the logic is almost the same as post.
+  - One thing to note is that, the maximum point of comment creation is 30 and it is hard-set in the source code. This is because there is no point setting for comment creation in category. If it has, then on comment creation, it can look for postId and its category setting. This may be available on next version.
+    - Since the maximum point of comment creation is hard-coded, no need to change any thing on category settings. it will simply work.
+
+
+
+## Common Fitfalls
+
+- If the point is not increasing, see if the category has point.
+  - The commnet creation point is automatially increasing without doing anything since it is hard-cordded. But for post creation point, the admin must set it on categroy settings.
 
