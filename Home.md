@@ -89,10 +89,12 @@ Widget build(BuildContext context) {
 # Push Messaging
 
 
-- User subscriptions for push messaging are saved in user's default setting document like below
-  - `/users/<uid>/user_settings/{subscriptionId} {action: comment-create, category: qna}`
-    - For query index, the field name must be unique. It cannot be like `comment-create.qna`. It must be like `action` or `category`.
-    - But `subscriptionId` can be a unique document id like `comment-create.qna`, `post-create.discussion`.
+- Push message subscriptions for each forum category are saved in user's setting collection.
+  - `/users/<uid>/user_settings/{subscriptionDocumentId} {action: comment-create, category: qna}`
+    - One thing to note, the field name must be unique due to the limit of 200 Firestore query index. So, a field name should not be like `{comment-create.qna: true}`. It should be like separated as `action` and `category`.
+    - But `subscriptionDocumentId` can be a unique document id like `comment-create.qna`, `post-create.discussion`.
+      - Be careful not to save any document which has `action` and `category` on other setting docuement aside from the subscription settings document. It would work if the `action` field does not contain `post-create` or `comment-create` thought.
+    - So, the subscription document would be `/users/<uid>/user_settings/comment-create.qna {action: comment-create, category: qna}`.
     - if `{action: comment-create, category: qna}` is set, there will be a new message on a new comment in qna category.
     - if `{action: post-create, category: discussion}` is set, then there will be a messgae on new post on discussion category.
 
