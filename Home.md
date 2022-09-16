@@ -9,6 +9,8 @@ The simplest Firebase and Flutter framework for building social apps, shopping a
 - [Push Messaging](#push-messaging)
 - [Point and level](#point-and-level)
   - [Common Fitfalls](#common-fitfalls)
+- [Push notification](#push-notification)
+  - [push notification queue](#push-notification-queue)
 
 
 # Test
@@ -144,4 +146,49 @@ Widget build(BuildContext context) {
 
 - If the point is not increasing, see if the category has point.
   - The commnet creation point is automatially increasing without doing anything since it is hard-cordded. But for post creation point, the admin must set it on categroy settings.
+
+
+
+
+# Push notification
+
+
+## push notification queue
+
+
+- To send a push notification, there are two ways right now.
+  - One is using `Call function via client app` and the other is adding a document in `/push-notification-queue`.
+
+- When the client app create a document with the following data format in the `/push-notification-queue`, The backgrond function will be trigger to send push notification.
+
+Example of notification document)
+```json
+{
+  "createdAt": ...,
+  "uids": [ ... ],
+  "tokens": [ ... ],
+  "title": ...,
+  "body": ...,
+  "senderUid": ...,
+  "type": message type like 'post', 'chat', 'party', 'etc'.
+  "id": "the target document id of the type. for instance, post id, chat user uid, etc.. to open the screen when user tap on message."
+}
+```
+
+- After the background function send push notifications, there will be some additional fields to be attached like below.
+
+```json
+{
+  "status": "success|failure",
+  "succes": 38,
+  "error": 4,
+  "sentAt": "server Timestamp"
+}
+```
+
+
+
+- This is for sending push notifications only. There should not be any logic for other functionality.
+  - For instance, user A can mute on user B's chat. When user A send a chat messages to user B, the app must not send push notification to user B and the logic must be in chat service. Not in this logic of `push notification queue`.
+
 
