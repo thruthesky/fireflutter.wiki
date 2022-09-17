@@ -11,6 +11,9 @@ The simplest Firebase and Flutter framework for building social apps, shopping a
   - [Common Fitfalls](#common-fitfalls)
 - [Push notification](#push-notification)
   - [push notification queue](#push-notification-queue)
+- [Category](#category)
+  - [Category.loadCategories](#categoryloadcategories)
+  - [Category.getCategories](#categorygetcategories)
 
 
 # Test
@@ -192,3 +195,29 @@ Example of notification document)
   - For instance, user A can mute on user B's chat. When user A send a chat messages to user B, the app must not send push notification to user B and the logic must be in chat service. Not in this logic of `push notification queue`.
 
 
+
+
+# Category
+
+
+## Category.loadCategories
+
+
+Loads categories and return them as in List of Category model.
+
+You can filter some categories by [categoryGroup].
+
+
+
+## Category.getCategories
+
+Returns all categories.
+
+It does memory cache.
+
+ Note if categoris are not fetched from firestore, then it will fetch and return `categories`.
+ Note if categories are already fetched, then it will return memory cached categories, instead of fetcing again.
+
+If `hideHiddenCategory` is set to true, then it will not return categories whose order is -1.
+
+Note that, this is async call. So, it should be used with `setState`
